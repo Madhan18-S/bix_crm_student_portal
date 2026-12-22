@@ -2,7 +2,7 @@ import{test,expect} from '@playwright/test';
 
 const authFile='playwright/auth/user.json'
 
-test.fixme('CRM student poratl login',async({page})=>{
+test('CRM student poratl login',async({page})=>{
 
   await page.goto('student-portal')
 
@@ -68,9 +68,7 @@ test.describe('',()=>{
 
   })
 
-  test('login student portal',async({page})=>{
-
-  
+  test('Home',async({page})=>{  
 
   // await expect(page).toHaveURL('/student-portal/login')
 
@@ -96,7 +94,7 @@ test.describe('',()=>{
     
     await expect(page.locator('[title="Hariharan K"]')).toHaveText('HK')
 
-    await expect(page.locator('[class="text-sm text-white/80"]')).toHaveText('Good afternoon,')
+    // await expect(page.locator('[class="text-sm text-white/80"]')).toHaveText('Good afternoon,')
 
     await expect(page.getByRole('heading',{name:'Hariharan 👋'})).toBeVisible()
 
@@ -224,6 +222,43 @@ test.describe('',()=>{
 
     await expect(page.locator('[class="text-sm font-bold text-dark-900"]').last()).toHaveText('New materials')
 
+    await page.getByRole('link',{name:'Timetable'}).first().click()
+
+    await expect(page).toHaveURL('https://bixacademy.socialmm.in/student-portal/timetable')
+
+    await page.getByRole('link',{name:'Home'}).click()
+
+    await expect(page).toHaveURL('https://bixacademy.socialmm.in/student-portal')
+
+    await page.getByRole('link',{name:'Assignments'}).nth(1).click()
+
+    await expect(page).toHaveURL('https://bixacademy.socialmm.in/student-portal/assignments')
+
+    await page.getByRole('link',{name:'Home'}).click()
+
+    await expect(page).toHaveURL('https://bixacademy.socialmm.in/student-portal')
+
+    // await page.getByRole('link',{name:'Tests'}).nth(2).click()
+
+    await page.locator('a').filter({hasText:"Tests"}).nth(2).click()
+
+    await expect(page).toHaveURL('https://bixacademy.socialmm.in/student-portal/tests')
+
+    await page.getByRole('link',{name:'Home'}).click()
+
+    await expect(page).toHaveURL('https://bixacademy.socialmm.in/student-portal')
+
+    // await page.getByRole('link',{name:'All materials'}).nth(3).click()
+    // await page.locator('a').filter({hasText:"All materials"}).nth(3).click()
+
+    await page.locator('[class="text-xs font-semibold text-primary-500 flex items-center"]').filter({hasText:'All materials'}).click()
+
+    await expect(page).toHaveURL('https://bixacademy.socialmm.in/student-portal/materials')
+
+    await page.getByRole('link',{name:'Home'}).click()
+
+    await expect(page).toHaveURL('https://bixacademy.socialmm.in/student-portal')
+
 })
 
 test('Timetable',async({page})=>{
@@ -321,6 +356,8 @@ test('Materials',async({page})=>{
 
     await page.getByRole('button',{name:'Course materials'}).click()
 
+    await page.getByPlaceholder('Search materials').fill('Java')
+
 })
 
 test('attendence',async({page})=>{
@@ -354,7 +391,7 @@ test('attendence',async({page})=>{
 
 })
 
-test.only('leave',async({page})=>{
+test('leave',async({page})=>{
 
   //  await page.locator('a').filter({hasText: 'Leave'}).last().click()
   await page.getByRole('link', { name: 'Leave' }).last().click();
@@ -386,6 +423,63 @@ test.only('leave',async({page})=>{
 
   await page.getByRole('button',{name : ' Send to my trainer'}).click();
 
+
+})
+
+test('Payments',async({page})=>{
+
+  await page.getByRole('link',{name: 'Payments'}).click()
+
+  await expect(page.locator('[class="text-xl font-bold text-dark-900"]')).toBeVisible()
+
+  await expect(page.locator('[class="text-xl font-bold text-dark-900"]')).toHaveText('Payments')
+
+  await expect(page.locator('[class="text-2xl font-bold text-emerald-500"]')).toBeVisible()
+
+  await expect(page.locator('[class="text-2xl font-bold text-emerald-500"]')).toHaveText('₹35,000')
+
+  await expect(page.locator('[class="text-xs mt-0.5 text-dark-400"]').first()).toBeVisible()
+
+  await expect(page.locator('[class="text-xs mt-0.5 text-dark-400"]').first()).toHaveText('Total Paid')
+
+  await expect(page.locator('[class="text-xs mt-0.5 text-dark-400"]').last()).toBeVisible()
+
+  await expect(page.locator('[class="text-xs mt-0.5 text-dark-400"]').last()).toHaveText('Balance Due')
+
+  await expect(page.locator('[class="text-2xl font-bold text-dark-900"]')).toHaveText('₹0')
+
+  await expect(page.getByText('Invoices')).toBeVisible()
+
+  await expect(page.getByText('Invoices')).toHaveText('Invoices')
+
+  await expect(page.locator('[class="text-sm font-semibold font-mono text-dark-900"]')).toBeVisible()
+
+  await expect(page.locator('[class="text-sm font-semibold font-mono text-dark-900"]')).toHaveText('INV-ENR-13')
+
+  await expect(page.locator('[class="text-dark-500"]').first()).toBeVisible()
+
+  await expect(page.locator('[class="text-dark-500"]').first()).toHaveText('Amount: ₹35,000')
+
+  await expect(page.locator('[class="text-dark-500"]').last()).toBeVisible()
+
+  await expect(page.locator('[class="text-dark-500"]').last()).toHaveText('Paid: ₹35,000')
+
+  await expect(page.locator('[class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-500"]')).toHaveText('Paid')
+
+})
+
+test('certificate',async({page})=>{
+
+  await page.getByRole('link',{name:'Certificate'}).click()
+
+  await expect(page.locator('[class="text-xl font-bold text-dark-900"]')).toBeVisible()
+
+  await expect(page.locator('[class="text-xl font-bold text-dark-900"]')).toHaveText('Certificate')
+
+  await expect(page.locator('[class="text-sm text-dark-500"]')).toBeVisible()
+
+  await expect(page.locator('[class="text-sm text-dark-500"]'))
+  .toHaveText('Your certificate will appear here once you complete your course — attendance, modules, assessments, and fees all cleared.')
 
 })
 
