@@ -1,0 +1,148 @@
+import{test,expect} from '@playwright/test';
+
+const authFile='playwright/auth/user.json'
+
+test.fixme('CRM student poratl login',async({page})=>{
+
+  await page.goto('student-portal')
+
+  await expect(page).toHaveURL('/student-portal/login')
+
+  await expect(page.getByAltText('BIX Academy')).toBeVisible()
+
+  await expect(page.getByText('Student Portal')).toHaveText('Student Portal')
+
+  await expect(page.getByText('Log in to view your classes, attendance, and progress'))
+    .toHaveText('Log in to view your classes, attendance, and progress')
+
+  await expect(page.getByText('Email, mobile, or Student ID')).toHaveText('Email, mobile, or Student ID')
+   
+  await expect(page.getByText('Password').first()).toBeVisible()
+
+  await expect(page.getByRole('button',{name:'Sign In '})).toBeVisible()
+
+  await expect(page.getByText('Forgot password?')).toHaveText('Forgot password?')
+
+  await expect(page.locator('.text-center.text-xs.mt-6.text-dark-400'))
+  .toHaveText("Don't have an account yet? You'll receive an activation link over WhatsApp and email once your enrollment is confirmed.")
+})
+
+test.describe('',()=>{
+
+   test.use({
+    storageState: authFile
+  });
+
+  test.beforeAll('storing authentication',async({browser})=>{
+
+    // test.use('playwright/auth/user.json')
+    test.setTimeout(60000);
+
+        const context =await browser.newContext()
+
+        const loginPage= await context.newPage()
+  
+      await loginPage.goto(
+        'https://bixacademy.socialmm.in/student-portal/login',
+        { waitUntil: 'domcontentloaded', timeout: 20000 }
+    );
+  
+      await loginPage.getByPlaceholder(
+        'you@example.com or BIX-2026-0001'
+    ).fill('STU-00018', { timeout: 10000 });  
+  
+      await loginPage.locator('input[type="password"]').fill('123456778');
+  
+      await loginPage.getByRole('button',{name:'Sign In '}).click()
+
+      await loginPage.waitForTimeout(3000);
+  
+      // await expect(loginPage).toHaveURL('https://bixacademy.socialmm.in/student-portal',{timeout:20000})
+  
+      await loginPage.context().storageState({path:authFile})
+  
+  
+  })
+
+  test('login student portal',async({page})=>{
+
+  await page.goto('student-portal')
+
+  // await expect(page).toHaveURL('/student-portal/login')
+
+  //  await page.getByPlaceholder('you@example.com or BIX-2026-0001').fill('STU-00018')
+
+    // await page.locator('password').fill('123456778')
+
+    // await page.locator('input[type="password"]').fill('123456778');
+
+    // await page.locator('.w-full.pl-9.pr-9.py-2.5.rounded-lg.border.text-sm.outline-none.focus:ring-2.focus:ring-primary-500/30.bg-white.border-dark-200.text-dark-900').fill('123456778')
+
+    // await page.getByRole('button',{name:'Sign In '}).click()
+
+    await expect(page).toHaveURL('https://bixacademy.socialmm.in/student-portal');
+
+    // await page.waitForTimeout(6000);
+
+    await expect(page.getByRole('complementary').locator('img')).toBeVisible()
+
+    // await expect(page.locator('.h-7.w-auto.shrink-0')).toBeVisible()
+
+    await expect(page.locator('.text-sm.font-bold.truncate.text-dark-900')).toHaveText('Student Portal')
+    
+    await expect(page.locator('[title="Hariharan K"]')).toHaveText('HK')
+
+    await expect(page.locator('[class="text-sm text-white/80"]')).toHaveText('Good afternoon,')
+
+    await expect(page.getByRole('heading',{name:'Hariharan 👋'})).toBeVisible()
+
+    await expect(page.getByRole('heading',{name:'Hariharan 👋'})).toHaveText('Hariharan 👋')
+
+    // await expect(page.locator('[class="text-sm text-white/85 mt-2"]'))
+    // .toHaveText('Generative AI & Agentic AI Engineer – Fresher')
+
+    await expect(page.locator('[class="text-sm text-white/85 mt-2"]')).toBeVisible()
+
+    await expect(page.locator('[class="text-sm font-bold flex items-center gap-2 text-dark-900"]'))
+    .toBeVisible()
+
+    await expect(page.locator('[class="text-sm font-bold flex items-center gap-2 text-dark-900"]'))
+    .toHaveText('Next class')
+
+    await expect(page.locator('[class="text-sm font-bold flex items-center gap-2 text-dark-900"]')).toBeVisible()
+
+    await expect(page.locator('[class="text-sm font-bold flex items-center gap-2 text-dark-900"]'))
+    .toHaveText('Next class')
+
+    await expect(page.locator('[class="text-xs font-semibold text-primary-500 flex items-center"]').first())
+    .toBeVisible()
+
+    await expect(page.locator('[class="text-xs font-semibold text-primary-500 flex items-center"]').first())
+    .toHaveText('Timetable')
+
+    await expect(page.locator('[class="text-xs font-bold uppercase text-primary-500"]')).toBeVisible()
+
+    await expect(page.locator('[class="text-xs font-bold uppercase text-primary-500"]'))
+    .toHaveText('Tomorrow')
+
+    await expect(page.locator('[class="text-base font-semibold text-dark-900"]')).toBeVisible()
+
+    await expect(page.locator('[class="text-base font-semibold text-dark-900"]'))
+    .toHaveText('Python Fundamentals & API Basics')
+
+    await expect(page.locator('[class="text-lg font-bold text-dark-900"]')).toBeVisible()
+
+    await expect(page.locator('[class="text-lg font-bold text-dark-900"]')).toHaveText('11:30 AM')
+
+    await expect(page.locator('[class="text-xs mt-0.5 text-dark-500"]').first()).toBeVisible()
+
+    await expect(page.locator('[class="text-xs mt-0.5 text-dark-500"]').first()).toHaveText('Until 12:30 PM')
+
+
+
+
+
+})
+
+})
+

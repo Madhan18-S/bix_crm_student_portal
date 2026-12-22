@@ -1,0 +1,26 @@
+{
+  "cookies": [],
+  "origins": [
+    {
+      "origin": "https://bixacademy.socialmm.in",
+      "localStorage": [
+        {
+          "name": "bix_student_refresh_token",
+          "value": "3bda5ac6320c52b56fc74ec62c8aaca204223f0ee52ce3b72a77b10a6170261968bb3235a6a60a408b0b51442ce4ed06"
+        },
+        {
+          "name": "bix-theme",
+          "value": "light"
+        },
+        {
+          "name": "bix_student_access_token",
+          "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzNyIsInR5cGUiOiJzdHVkZW50IiwiaWF0IjoxNzk3OTMzODc4LCJleHAiOjE3OTc5MzQ3Nzh9._xiUncO_xKdxs7CLD9jcCoPqZUbqetcnRWwtq8IOZ3c"
+        },
+        {
+          "name": "bix-accent",
+          "value": "Indigo"
+        }
+      ]
+    }
+  ]
+}
