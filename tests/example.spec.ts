@@ -138,6 +138,100 @@ test.describe('',()=>{
 
     await expect(page.locator('[class="text-xs mt-0.5 text-dark-500"]').first()).toHaveText('Until 12:30 PM')
 
+    await expect(page.locator('[class="text-xs mt-0.5 text-dark-500"]').nth(1)).toBeVisible()
+
+    await expect(page.locator('[class="text-xs mt-0.5 text-dark-500"]').nth(1)).toHaveText('Attendance')
+    
+    await expect(page.locator('[class="text-xs mt-0.5 text-dark-500"]').nth(2)).toBeVisible()
+
+    await expect(page.locator('[class="text-xs mt-0.5 text-dark-500"]').nth(2)).toHaveText('Course progress')
+
+    await expect(page.locator('[class="text-xs mt-0.5 text-dark-500"]').nth(3)).toBeVisible()
+
+    await expect(page.locator('[class="text-xs mt-0.5 text-dark-500"]').nth(3)).toHaveText('Assignments to do')
+
+    await expect(page.locator('[class="text-xs mt-0.5 text-dark-500"]').nth(4)).toBeVisible()
+
+    await expect(page.locator('[class="text-xs mt-0.5 text-dark-500"]').nth(4)).toHaveText('Average test score')
+
+    await expect(page.locator('[class="text-sm font-bold text-dark-900"]').nth(1)).toBeVisible()
+
+    await expect(page.locator('[class="text-sm font-bold text-dark-900"]').nth(1)).toHaveText('To do')
+
+    await expect(page.locator('[class="text-sm text-dark-500"]').first()).toBeVisible()
+
+    await expect(page.locator('[class="text-xs font-semibold text-primary-500 flex items-center"]').nth(1)).toBeVisible()
+
+    await expect(page.locator('[class="text-xs font-semibold text-primary-500 flex items-center"]').nth(1)).toHaveText('Assignments')
+
+    await expect(page.locator('[class="text-sm font-bold text-dark-900"]').nth(2)).toBeVisible()
+
+    await expect(page.locator('[class="text-sm font-bold text-dark-900"]').nth(2)).toHaveText('Latest results')
+
+    await expect(page.locator('[class="text-xs font-semibold text-primary-500 flex items-center"]').nth(2)).toBeVisible()
+
+    await expect(page.locator('[class="text-xs font-semibold text-primary-500 flex items-center"]').nth(2)).toHaveText('Tests')
+
+    await expect(page.locator('[class="text-sm text-dark-500"]').last()).toBeVisible()
+
+    await expect(page.locator('[class="text-sm text-dark-500"]').last()).toHaveText('No marks yet.')
+
+    await expect(page.locator('[class="text-sm font-bold mb-3 text-dark-900"]')).toBeVisible()
+
+    await expect(page.locator('[class="text-sm font-bold mb-3 text-dark-900"]')).toHaveText('Course progress')
+
+    await expect(page.locator('[class="truncate text-dark-900"]').first()).toBeVisible()
+
+    await expect(page.locator('[class="truncate text-dark-900"]').first()).toHaveText('Python Fundamentals & API Basics')
+
+    await expect(page.locator('[class="truncate text-dark-900"]').nth(1)).toBeVisible()
+
+    await expect(page.locator('[class="truncate text-dark-900"]').nth(1)).toHaveText('AI, ML, NLP & LLM Fundamentals')
+
+    await expect(page.locator('[class="truncate text-dark-900"]').nth(2)).toBeVisible()
+
+    await expect(page.locator('[class="truncate text-dark-900"]').nth(2)).toHaveText('Prompt Engineering, Hugging Face & OpenAI API')
+
+    await expect(page.locator('[class="truncate text-dark-900"]').nth(3)).toBeVisible()
+
+    await expect(page.locator('[class="truncate text-dark-900"]').nth(3)).toHaveText('Building AI Chatbots with Memory')
+
+    await expect(page.locator('[class="truncate text-dark-900"]').nth(4)).toBeVisible()
+
+    await expect(page.locator('[class="truncate text-dark-900"]').nth(4)).toHaveText('Embeddings, Vector Databases & RAG Fundamentals')
+
+    await expect(page.locator('[class="truncate text-dark-900"]').nth(5)).toBeVisible()
+
+    await expect(page.locator('[class="truncate text-dark-900"]').nth(5)).toHaveText('Introduction to LangChain & AI Agents')
+    
+    await expect(page.locator('[class="truncate text-dark-900"]').nth(6)).toBeVisible()
+
+    await expect(page.locator('[class="truncate text-dark-900"]').nth(6)).toHaveText('Agentic AI, Tool Calling & MCP Fundamentals')
+
+    await expect(page.locator('[class="truncate text-dark-900"]').nth(7)).toBeVisible()
+
+    await expect(page.locator('[class="truncate text-dark-900"]').nth(7)).toHaveText('Generative AI Capstone Project & Deployment')
+
+    await expect(page.locator('[class="text-sm font-bold text-dark-900"]').last()).toBeVisible()
+
+    await expect(page.locator('[class="text-sm font-bold text-dark-900"]').last()).toHaveText('New materials')
+
+    await expect(page.locator('[class="text-sm font-bold text-dark-900"]').last()).toBeVisible()
+
+    await expect(page.locator('[class="text-sm font-bold text-dark-900"]').last()).toHaveText('New materials')
+
+
+
+
+
+
+
+
+
+
+    
+
+
 
 
 
