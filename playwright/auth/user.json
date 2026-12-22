@@ -6,7 +6,7 @@
       "localStorage": [
         {
           "name": "bix_student_refresh_token",
-          "value": "26c90988f25315391eca860f36ca6198c51e5f603de7e3d9e10279e0c755b5c300460468557897e251fd85861ba2f06b"
+          "value": "8743f260187bdcf1ddc72f704c9d8bab549157a9630b502de747f41fd65435f6fc753ac0314b67e2c3ffac000584a60e"
         },
         {
           "name": "bix-theme",
@@ -14,7 +14,7 @@
         },
         {
           "name": "bix_student_access_token",
-          "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzNyIsInR5cGUiOiJzdHVkZW50IiwiaWF0IjoxNzk3OTM2MDgxLCJleHAiOjE3OTc5MzY5ODF9.geO4gBxRrd4nhd__puLcQJYACWTTivmYKUvWlaZZMb4"
+          "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzNyIsInR5cGUiOiJzdHVkZW50IiwiaWF0IjoxNzk3OTQ1MTg1LCJleHAiOjE3OTc5NDYwODV9.PLqkLKZjagHIUmrHtxV06HeqSuTDhFR_Mdp0c78JCE0"
         },
         {
           "name": "bix-accent",

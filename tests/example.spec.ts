@@ -29,9 +29,7 @@ test.fixme('CRM student poratl login',async({page})=>{
 
 test.describe('',()=>{
 
-   test.use({
-    storageState: authFile
-  });
+   test.use({storageState: authFile});
 
   test.beforeAll('storing authentication',async({browser})=>{
 
@@ -64,9 +62,15 @@ test.describe('',()=>{
   
   })
 
+  test.beforeEach('',async({page})=>{
+
+    await page.goto('student-portal')
+
+  })
+
   test('login student portal',async({page})=>{
 
-  await page.goto('student-portal')
+  
 
   // await expect(page).toHaveURL('/student-portal/login')
 
@@ -220,20 +224,167 @@ test.describe('',()=>{
 
     await expect(page.locator('[class="text-sm font-bold text-dark-900"]').last()).toHaveText('New materials')
 
+})
+
+test('Timetable',async({page})=>{
+  
+
+  // await page.locator('[class="flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-colors text-dark-600 hover:bg-dark-100"]')
+  // .first().click()
+
+ await page.getByRole('link', { name: 'Timetable' }).first().click();
+
+ await expect(page.locator('[class="text-2xl font-bold tracking-tight text-dark-900"]')).toBeVisible()
+
+ await expect(page.locator('[class="text-2xl font-bold tracking-tight text-dark-900"]')).toHaveText('Timetable')
+
+ await expect(page.locator('[class="text-sm mt-1 text-dark-500"]')).toBeVisible()
+
+ await expect(page.locator('[class="text-sm mt-1 text-dark-500"]'))
+ .toHaveText('Your upcoming classes. Join online classes from here; recordings of past classes are below.')
+
+})
+
+test('assignment',async({page})=>{
+
+  await page.getByRole('link',{name:'Assignments'}).nth(1).click()
+
+  await expect(page.locator('[class="text-2xl font-bold tracking-tight text-dark-900"]')).toBeVisible()
+
+  await expect(page.locator('[class="text-2xl font-bold tracking-tight text-dark-900"]')).toHaveText('Assignments')
+
+  await expect(page.locator('[class="text-sm mt-1 text-dark-500"]')).toBeVisible()
+
+  await expect(page.locator('[class="text-sm mt-1 text-dark-500"]'))
+  .toHaveText('Read the instructions, hand in your work, and see your trainer’s feedback.')
+
+  await page.getByRole('button',{name:'To do'}).click()
+
+  await page.getByRole('button',{name:'Handed in'}).click()
+
+  await page.getByRole('button',{name:'Approved'}).click()
+
+  await page.getByRole('button',{name:'All'}).click()
+
+})
+
+test('Tests',async({page})=>{
+
+    await page.locator('a')
+    .filter({ hasText: 'Tests' })
+    .last()
+    .click();
+
+    await expect(page.locator('[class="text-2xl font-bold tracking-tight text-dark-900"]')).toBeVisible()
+
+    await expect(page.locator('[class="text-2xl font-bold tracking-tight text-dark-900"]')).toHaveText('Tests')
+
+    await expect(page.locator('[class="text-sm mt-1 text-dark-500"]')).toBeVisible()
+
+    await expect(page.locator('[class="text-sm mt-1 text-dark-500"]'))
+    .toHaveText('Your tests and question papers. Submit your answers here, then see your marks.')
+
+    await expect(page.getByRole('button',{name:'Assesment-02.pdf'})).toBeVisible()
+
+    await expect(page.getByRole('button',{name:'Change answers'}).first()).toBeVisible()
 
 
 
+})
 
+test('Materials',async({page})=>{
 
+  // await page.getByRole('link',{name:'Materials'}).nth(3).click();
+  await page.locator('a')
+    .filter({ hasText: 'Materials' })
+    .last()
+    .click();
 
+    await expect(page.locator('[class="text-2xl font-bold tracking-tight text-dark-900"]')).toBeVisible()
 
+    await expect(page.locator('[class="text-2xl font-bold tracking-tight text-dark-900"]')).toHaveText('Materials')
 
+    await expect(page.locator('[class="text-sm mt-1 text-dark-500"]')).toBeVisible()
 
+    await expect(page.locator('[class="text-sm mt-1 text-dark-500"]'))
+    .toHaveText('Slides, notes, recordings and links for your course.')
+
+    await expect(page.getByRole('button',{name:'All'})).toHaveText('All')
+
+    await page.getByRole('button',{name:'All'}).click()
+
+    await expect(page.getByRole('button',{name:'From your trainer'})).toHaveText('From your trainer')
+
+    await page.getByRole('button',{name:'From your trainer'}).click()
     
+    await expect(page.getByRole('button',{name:'Course materials'})).toHaveText('Course materials')
+
+    await page.getByRole('button',{name:'Course materials'}).click()
+
+})
+
+test('attendence',async({page})=>{
+
+  await page.locator('a').filter({hasText: 'Attendance'}).last().click()
+
+  await expect(page.locator('[class="text-xl font-bold text-dark-900"]')).toBeVisible()
+
+  await expect(page.locator('[class="text-xl font-bold text-dark-900"]')).toHaveText('Attendance')
+
+  await expect(page.locator('[class="text-xs mt-0.5 text-dark-400"]').first()).toBeVisible()
+
+  await expect(page.locator('[class="text-xs mt-0.5 text-dark-400"]').first()).toHaveText('Attendance Rate')
+
+  await expect(page.locator('[class="text-xs mt-0.5 text-dark-400"]').nth(1)).toBeVisible()
+
+  await expect(page.locator('[class="text-xs mt-0.5 text-dark-400"]').nth(1)).toHaveText('Present')
+  
+  await expect(page.locator('[class="text-xs mt-0.5 text-dark-400"]').nth(2)).toBeVisible()
+
+  await expect(page.locator('[class="text-xs mt-0.5 text-dark-400"]').nth(2)).toHaveText('Absent')
+
+  await expect(page.locator('[class="text-xs mt-0.5 text-dark-400"]').last()).toBeVisible()
+
+  await expect(page.locator('[class="text-xs mt-0.5 text-dark-400"]').last()).toHaveText('Late')
+
+  await expect(page.locator('[class="text-sm font-bold mb-3 text-dark-900"]')).toBeVisible()
+
+  await expect(page.locator('[class="text-sm font-bold mb-3 text-dark-900"]')).toHaveText('History')
 
 
+})
 
+test.only('leave',async({page})=>{
 
+  //  await page.locator('a').filter({hasText: 'Leave'}).last().click()
+  await page.getByRole('link', { name: 'Leave' }).last().click();
+
+  await expect(page.locator('[class="text-2xl font-bold tracking-tight text-dark-900"]')).toBeVisible()
+
+  await expect(page.locator('[class="text-2xl font-bold tracking-tight text-dark-900"]')).toHaveText('Leave')
+
+  await expect(page.locator('[class="text-sm mt-1 text-dark-500"]')).toBeVisible()
+
+  await expect(page.locator('[class="text-sm mt-1 text-dark-500"]'))
+  .toHaveText('Ask for leave. Your trainer approves it; approved days are marked “Excused” and do not lower your attendance.')
+
+  await expect(page.locator('[class="text-xs font-semibold text-dark-500"]').first()).toBeVisible()
+
+  await expect(page.locator('[class="text-xs font-semibold text-dark-500"]').first()).toHaveText('First day')
+
+  await expect(page.locator('[class="text-xs font-semibold text-dark-500"]').last()).toBeVisible()
+
+  await expect(page.locator('[class="text-xs font-semibold text-dark-500"]').last()).toHaveText('Last day')
+
+  await expect(page.locator('[class="block text-xs font-semibold text-dark-500"]')).toBeVisible()
+
+  // await expect(page.getByPlaceholder('e.g. Family function, fever, college exam…')).toHaveText('e.g. Family function, fever, college exam…')
+
+  await page.getByPlaceholder('e.g. Family function, fever, college exam…').fill('fever')
+
+  await expect(page.getByRole('button',{name : ' Send to my trainer'})).toHaveText(' Send to my trainer')
+
+  await page.getByRole('button',{name : ' Send to my trainer'}).click();
 
 
 })
