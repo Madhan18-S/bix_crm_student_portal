@@ -1,19 +1,13 @@
-
 pipeline {
+
     agent any
 
-    tools {
-        nodejs 'NodeJS'
+    options {
+        timeout(time: 15, unit: 'MINUTES')
+        timestamps()
     }
 
     stages {
-
-        stage('Checkout') {
-            steps {
-                git branch: 'main',
-                    url: 'https://github.com/Madhan18-S/bix_crm_student_portal.git'
-            }
-        }
 
         stage('Install Dependencies') {
             steps {
@@ -21,7 +15,7 @@ pipeline {
             }
         }
 
-        stage('Install Playwright Browsers') {
+        stage('Install Playwright Browser') {
             steps {
                 bat 'npx playwright install chromium'
             }
@@ -36,15 +30,8 @@ pipeline {
 
     post {
         always {
-            echo 'Test execution completed'
-        }
-
-        success {
-            echo 'All tests passed!'
-        }
-
-        failure {
-            echo 'Some tests failed!'
+            archiveArtifacts artifacts: 'playwright-report/**, test-results/**',
+                             allowEmptyArchive: true
         }
     }
 }
