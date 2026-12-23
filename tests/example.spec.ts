@@ -417,6 +417,30 @@ test('leave',async({page})=>{
 
   // await expect(page.getByPlaceholder('e.g. Family function, fever, college exam…')).toHaveText('e.g. Family function, fever, college exam…')
 
+  const firstDay = await page.getByLabel('First day');
+
+  await firstDay.click();
+
+  await firstDay.evaluate((el) => (el as HTMLInputElement).showPicker());
+
+  await page.keyboard.press('ArrowRight');
+
+  await page.keyboard.press('ArrowRight');
+
+  await page.keyboard.press('Enter');
+
+  const lastDay = page.getByLabel('Last day');
+
+  await lastDay.click();
+
+  await lastDay.evaluate((el) => (el as HTMLInputElement).showPicker());
+
+  await page.keyboard.press('ArrowRight');
+
+  await page.keyboard.press('ArrowRight');
+
+  await page.keyboard.press('Enter');
+
   await page.getByPlaceholder('e.g. Family function, fever, college exam…').fill('fever')
 
   await expect(page.getByRole('button',{name : ' Send to my trainer'})).toHaveText(' Send to my trainer')
@@ -482,6 +506,16 @@ test('certificate',async({page})=>{
   .toHaveText('Your certificate will appear here once you complete your course — attendance, modules, assessments, and fees all cleared.')
 
 })
+
+// test('Logout',async({page})=>{
+
+
+//   // await page.locator('class="p-2 rounded-lg text-dark-600 hover:bg-dark-100"').click();
+
+//   await page.getByRole('button',{name:'Switch theme'}).click()
+
+
+// })
 
 })
 
